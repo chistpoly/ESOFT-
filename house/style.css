@@ -1,0 +1,166 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB 50%, #9ACD32 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #FFD700, #FFA500);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700;
+}
+
+.sun::before {
+    width: 200px;
+    height: 2px;
+    top: -60px;
+    left: -60px;
+    transform: rotate(45deg);
+}
+.sun::after {
+    width: 200px;
+    height: 2px;
+    top: 39px;
+    left: 80px;
+    transform: rotate(45deg);
+}
+
+.house {
+    position: relative;
+    width: 400px;
+    height: 350px;
+}
+
+.base {
+    position: absolute;
+    bottom: 0;
+    width: 400px;
+    height: 250px;
+    background: linear-gradient(to bottom, #F4A460 0%, #D2B48C 100%);
+    border: 3px solid #8B4513;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.roof {
+    position: absolute;
+    bottom: 250px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 200px solid transparent;
+    border-right: 200px solid transparent;
+    border-bottom: 120px solid #DC143C;/
+}
+
+.chimney {
+    position: absolute;
+    bottom: 300px;
+    left: 140px;
+    width: 40px;
+    height: 80px;
+    background: linear-gradient(135deg, #A0522D, #CD853F);
+    border: 2px solid #654321;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.chimney::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 10px,
+        #5D4E37 10px,
+        #5D4E37 12px
+    );
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.chimney::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 5px;
+    width: 30px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.6), transparent);
+    border-radius: 50%;
+    animation: smoke 3s infinite ease-in-out;
+}
+
+@keyframes smoke {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1) translateY(-10px); opacity: 0.4; }
+    100% { transform: scale(1.2) translateY(-20px); opacity: 0.2; }
+}
+
+.window {
+    position: absolute;
+    top: 100px;
+    left: 150px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(135, 206, 235, 0.8), transparent);
+    border-radius: 50%;
+    border: 5px solid #8B4513;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2), 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.door {
+    position: absolute;
+    bottom: 0;
+    right: 30px;
+    width: 60px;
+    height: 150px;
+    background: linear-gradient(135deg, #8B4513, #A0522D, #8B4513);
+    border: 3px solid #654321;
+    border-radius: 0 0 10px 10px;
+}
+
+.door::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    background: #FFD700;
+    right: 20px;
+    top: 70px;
+    border-radius: 50%;
+}
+
+.door::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: #5D4E37;
+    left: 20px;
+}
+
+
+.house::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: -20px;
+    right: -20px;
+    height: 10px;
+    background: #654321;
+    box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.5);
+}
